@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-mocha: #3b2922;
+  --color-espresso: #211713;
+  --color-champagne: #e8d5b5;
+  --color-warm-gold: #c9a66b;
+  --color-burnt-amber: #bf6035;
+  --color-ivory: #f5efe5;
+  --color-warm-grey: #a99a8b;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-display: var(--font-sora), "Sora", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+}
+
+:root {
+  --bg-espresso: #211713;
+  --bg-mocha: #3b2922;
+  --gold-champagne: #e8d5b5;
+  --gold-warm: #c9a66b;
+  --amber-burnt: #bf6035;
+  --text-ivory: #f5efe5;
+  --text-warm-grey: #a99a8b;
+}
+
+html,
+body {
+  background-color: var(--bg-espresso);
+  color: var(--text-ivory);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom cursor suppression on desktop non-reduced-motion */
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button {
+    cursor: none !important;
+  }
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: radial-gradient(#e8d5b5 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Hairline metallic rule */
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 166, 107, 0.55),
+    transparent
+  );
+  height: 1px;
+}
+
+/* Kinetic line reveal helper */
+.reveal-mask {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
