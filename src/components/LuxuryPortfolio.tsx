@@ -39,8 +39,8 @@ export default function LuxuryPortfolio() {
   const containerRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const worldsSectionRef = useRef<HTMLElement>(null);
-  const experienceSectionRef = useRef<HTMLElement>(null);
-  const honorsSectionRef = useRef<HTMLElement>(null);
+  const experienceSectionRef = useRef<HTMLDivElement>(null);
+  const honorsSectionRef = useRef<HTMLDivElement>(null);
   const contactSectionRef = useRef<HTMLElement>(null);
 
   const [activeWorld, setActiveWorld] = useState<WorldId>("veronica");
