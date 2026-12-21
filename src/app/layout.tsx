@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   title: "RK PRANAV — Engineering The Unknown",
   description:
     "AI & ML Researcher and Systems Architect specializing in autonomous assistants, neural orchestration, and space technology.",
+  icons: {
+    icon: [{ url: "/rk-logo.png", type: "image/png" }],
+    shortcut: ["/rk-logo.png"],
+    apple: [{ url: "/rk-logo.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({

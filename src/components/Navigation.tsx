@@ -58,10 +58,12 @@ export default function Navigation({
             data-cursor="HOME"
             className="inline-flex items-center gap-3 font-display text-xs tracking-[0.28em] text-[#E8D5B5] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D5B5]"
           >
-            <span className="flex h-7 w-7 items-center justify-center border border-[#C9A66B]/50 font-serif text-sm tracking-normal text-[#E8D5B5]">
-              RK
-            </span>
-            <span>PRANAV</span>
+            <img
+              src="/rk-logo.png"
+              alt="RK Pranav"
+              className="h-8 w-8 rounded-sm border border-[#C9A66B]/50 object-cover"
+            />
+            <span>RK PRANAV</span>
           </a>
         </MagneticElement>
 
