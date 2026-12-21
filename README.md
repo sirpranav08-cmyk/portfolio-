@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RK PRANAV — Cinematic Luxury Portfolio
 
 Next.js (App Router) + TypeScript + Three.js / React Three Fiber + GSAP + Framer Motion + Lenis.
@@ -19,3 +20,6 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+=======
+# portfolio-
+>>>>>>> 7b96349a83f6cdaaa25ed61cb8135ad4d9a8b7e5
