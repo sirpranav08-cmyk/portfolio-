@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Upload, ShieldCheck } from "lucide-react";
+import { Upload, ShieldCheck, FileText } from "lucide-react";
 import { PORTRAIT_CONFIG } from "@/data/portfolioData";
 
 if (typeof window !== "undefined") {
@@ -13,8 +13,10 @@ if (typeof window !== "undefined") {
 
 export default function PortraitReveal({
   reducedMotion,
+  onOpenResume,
 }: {
   reducedMotion: boolean;
+  onOpenResume?: () => void;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -311,6 +313,20 @@ export default function PortraitReveal({
               </dd>
             </div>
           </dl>
+
+          {onOpenResume && (
+            <div className="mt-9">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                data-cursor="RESUME"
+                className="inline-flex items-center gap-2.5 border border-[#C9A66B]/55 bg-[#3B2922]/65 px-6 py-3 font-display text-[10px] tracking-[0.24em] text-[#E8D5B5] uppercase transition-colors hover:border-[#E8D5B5] hover:bg-[#C9A66B] hover:text-[#211713] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D5B5]"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                Create Resume from Portfolio
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

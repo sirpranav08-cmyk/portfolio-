@@ -79,3 +79,33 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #211713 !important;
+    overflow: visible !important;
+  }
+
+  body > *:not(#resume-print-root) {
+    display: none !important;
+  }
+
+  #resume-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+  }
+
+  #resume-print-root article {
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

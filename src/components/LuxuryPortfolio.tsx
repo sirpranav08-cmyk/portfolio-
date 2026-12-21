@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText, Sparkles } from "lucide-react";
 import {
   EXPERIENCE,
   HONORS,
@@ -24,6 +24,7 @@ import PortraitReveal from "./PortraitReveal";
 import ProjectCard3D from "./ProjectCard3D";
 import ProjectModal from "./ProjectModal";
 import ContactMessageBox from "./ContactMessageBox";
+import ResumeModal from "./ResumeModal";
 
 const ExperienceStage = dynamic(() => import("./three/ExperienceStage"), {
   ssr: false,
@@ -44,6 +45,7 @@ export default function LuxuryPortfolio() {
 
   const [activeWorld, setActiveWorld] = useState<WorldId>("veronica");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
 
   const activeWorldMeta =
@@ -328,7 +330,11 @@ export default function LuxuryPortfolio() {
       <MagneticCursor enabled={cursorEnabled} />
 
       {/* Header Navigation & Right-Hand Chapter Rail */}
-      <Navigation reducedMotion={prefs.reducedMotion} isTouch={prefs.isTouch} />
+      <Navigation
+        reducedMotion={prefs.reducedMotion}
+        isTouch={prefs.isTouch}
+        onOpenResume={() => setResumeOpen(true)}
+      />
       <ChapterRail />
 
       {/* Opening Dark Espresso Veil (dissolves smoothly into 3D stage) */}
@@ -432,7 +438,10 @@ export default function LuxuryPortfolio() {
         {/* ================================================================
             ACT II — THE ARCHITECT (CINEMATIC PORTRAIT REVEAL)
         ================================================================ */}
-        <PortraitReveal reducedMotion={prefs.reducedMotion} />
+        <PortraitReveal
+          reducedMotion={prefs.reducedMotion}
+          onOpenResume={() => setResumeOpen(true)}
+        />
 
         <div className="gold-rule mx-auto max-w-6xl" />
 
@@ -710,6 +719,18 @@ export default function LuxuryPortfolio() {
               </MagneticElement>
 
               <MagneticElement disabled={prefs.reducedMotion || prefs.isTouch}>
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  data-cursor="RESUME"
+                  className="inline-flex items-center gap-2 border border-[#C9A66B] bg-[#3B2922]/75 px-6 py-3 font-display text-[11px] tracking-[0.22em] text-[#E8D5B5] uppercase transition-colors hover:bg-[#C9A66B] hover:text-[#211713]"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  Create Resume
+                </button>
+              </MagneticElement>
+
+              <MagneticElement disabled={prefs.reducedMotion || prefs.isTouch}>
                 <a
                   href={PORTFOLIO_LINKS.website}
                   target="_blank"
@@ -737,6 +758,13 @@ export default function LuxuryPortfolio() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        reducedMotion={prefs.reducedMotion}
+      />
+
+      {/* Interactive Resume Builder & Exporter */}
+      <ResumeModal
+        open={resumeOpen}
+        onClose={() => setResumeOpen(false)}
         reducedMotion={prefs.reducedMotion}
       />
     </div>

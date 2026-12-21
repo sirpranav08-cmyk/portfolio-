@@ -18,9 +18,11 @@ const NAV_ITEMS: { label: string; href: string; chapter: ChapterId }[] = [
 export default function Navigation({
   reducedMotion,
   isTouch,
+  onOpenResume,
 }: {
   reducedMotion: boolean;
   isTouch: boolean;
+  onOpenResume?: () => void;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeChapter, setActiveChapter] = useState<ChapterId>("prologue");
@@ -95,6 +97,19 @@ export default function Navigation({
         </nav>
 
         <div className="flex items-center gap-3">
+          {onOpenResume && (
+            <MagneticElement disabled={reducedMotion || isTouch} strength={0.22}>
+              <button
+                type="button"
+                onClick={onOpenResume}
+                data-cursor="RESUME"
+                className="hidden border border-[#C9A66B]/35 bg-[#211713]/65 px-4 py-1.5 font-display text-[11px] tracking-[0.2em] text-[#C9A66B] uppercase transition-colors hover:border-[#E8D5B5] hover:text-[#E8D5B5] sm:inline-block"
+              >
+                Resume
+              </button>
+            </MagneticElement>
+          )}
+
           <MagneticElement disabled={reducedMotion || isTouch} strength={0.24}>
             <a
               href={PORTFOLIO_LINKS.github}
@@ -151,6 +166,18 @@ export default function Navigation({
                   {item.label}
                 </a>
               ))}
+              {onOpenResume && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenResume();
+                  }}
+                  className="border-b border-[#C9A66B]/12 pb-3 text-left font-display text-xs tracking-[0.26em] text-[#C9A66B] uppercase"
+                >
+                  Create Resume →
+                </button>
+              )}
               <a
                 href={PORTFOLIO_LINKS.github}
                 target="_blank"
