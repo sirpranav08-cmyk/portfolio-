@@ -125,7 +125,7 @@ export default function ResumeModal({
     const lines: string[] = [
       `# RK PRANAV`,
       `**${headline}**`,
-      `${PORTRAIT_CONFIG.location} | ${PORTFOLIO_LINKS.email} | ${PORTFOLIO_LINKS.github} | ${PORTFOLIO_LINKS.linkedin} | ${PORTFOLIO_LINKS.website}`,
+      `${PORTRAIT_CONFIG.location} | ${PORTFOLIO_LINKS.email} | ${PORTFOLIO_LINKS.github} | ${PORTFOLIO_LINKS.linkedin}`,
       ``,
       `## Profile`,
       summary,
@@ -240,9 +240,8 @@ export default function ResumeModal({
           }`}
         >
           <p>{PORTFOLIO_LINKS.email}</p>
-          <p>github.com/sirpranav08</p>
+          <p>github.com/sirpranav08-cmyk</p>
           <p>linkedin.com/in/rk-pranav</p>
-          <p>pranavrk.netlify.app</p>
         </div>
       </header>
 

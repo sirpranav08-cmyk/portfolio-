@@ -700,7 +700,7 @@ export default function LuxuryPortfolio() {
                   data-cursor="GITHUB"
                   className="inline-flex items-center gap-2 border border-[#C9A66B]/45 bg-[#3B2922]/60 px-6 py-3 font-display text-[11px] tracking-[0.22em] text-[#E8D5B5] uppercase transition-colors hover:border-[#E8D5B5] hover:bg-[#C9A66B] hover:text-[#211713]"
                 >
-                  github.com/sirpranav08
+                  github.com/sirpranav08-cmyk
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </MagneticElement>
@@ -728,19 +728,6 @@ export default function LuxuryPortfolio() {
                   <FileText className="h-3.5 w-3.5" />
                   Create Resume
                 </button>
-              </MagneticElement>
-
-              <MagneticElement disabled={prefs.reducedMotion || prefs.isTouch}>
-                <a
-                  href={PORTFOLIO_LINKS.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="WEB"
-                  className="inline-flex items-center gap-2 border border-[#A99A8B]/30 px-6 py-3 font-display text-[11px] tracking-[0.22em] text-[#A99A8B] uppercase transition-colors hover:border-[#E8D5B5] hover:text-[#E8D5B5]"
-                >
-                  pranavrk.netlify.app
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
               </MagneticElement>
             </div>
 
