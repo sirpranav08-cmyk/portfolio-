@@ -17,7 +17,7 @@ export default function ContactMessageBox({
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState<"idle" | "error" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "error" | "opened">("idle");
 
   const recipient = PORTFOLIO_LINKS.email;
 
@@ -53,7 +53,7 @@ export default function ContactMessageBox({
     }
     const { gmailUrl } = buildComposedLinks();
     window.open(gmailUrl, "_blank", "noopener,noreferrer");
-    setStatus("sent");
+    setStatus("opened");
   };
 
   const handleMailtoFallback = () => {
@@ -63,7 +63,7 @@ export default function ContactMessageBox({
     }
     const { mailtoUrl } = buildComposedLinks();
     window.location.href = mailtoUrl;
-    setStatus("sent");
+    setStatus("opened");
   };
 
   const handleCopyEmail = async () => {
@@ -72,27 +72,26 @@ export default function ContactMessageBox({
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback ignored if clipboard blocked
+      // Clipboard blocked
     }
   };
 
   return (
-    <div className="relative mx-auto mt-12 w-full max-w-lg border border-[#C9A66B]/30 bg-[#211713]/85 p-6 text-left shadow-[0_24px_70px_rgba(10,6,4,0.65)] backdrop-blur-md sm:p-7">
-      {/* Subtle architectural corner marks */}
+    <div className="relative mx-auto mt-10 w-full max-w-xl border border-[#2563EB]/35 bg-[#151923]/88 p-6 text-left shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-8">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-px -top-px h-4 w-4 border-l border-t border-[#E8D5B5]/70"
+        className="pointer-events-none absolute -left-px -top-px h-4 w-4 border-l border-t border-[#60A5FA]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#E8D5B5]/70"
+        className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#E11D48]"
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C9A66B]/18 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1C2230] pb-4">
         <div className="flex items-center gap-2">
-          <Mail className="h-3.5 w-3.5 text-[#BF6035]" />
-          <span className="font-display text-[10px] tracking-[0.26em] text-[#C9A66B] uppercase">
-            Direct Dispatch
+          <Mail className="h-3.5 w-3.5 text-[#E11D48]" />
+          <span className="font-display text-[10px] tracking-[0.24em] text-[#60A5FA] uppercase">
+            Direct Email Composer
           </span>
         </div>
 
@@ -100,23 +99,23 @@ export default function ContactMessageBox({
           type="button"
           onClick={handleCopyEmail}
           aria-label={`Copy ${recipient}`}
-          className="inline-flex items-center gap-1.5 font-display text-[10px] tracking-[0.14em] text-[#A99A8B] transition-colors hover:text-[#E8D5B5]"
+          className="inline-flex items-center gap-1.5 font-display text-[10px] tracking-[0.12em] text-[#9299A8] transition-colors hover:text-[#F1F5F9]"
         >
           <span>{recipient}</span>
           {copied ? (
-            <Check className="h-3 w-3 text-[#E8D5B5]" />
+            <Check className="h-3 w-3 text-[#60A5FA]" />
           ) : (
-            <Copy className="h-3 w-3 text-[#C9A66B]" />
+            <Copy className="h-3 w-3 text-[#60A5FA]" />
           )}
         </button>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-3.5" noValidate>
-        <div className="grid gap-3.5 sm:grid-cols-2">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="contact-name"
-              className="block font-display text-[9px] tracking-[0.24em] text-[#A99A8B] uppercase"
+              className="block font-display text-[9px] tracking-[0.22em] text-[#9299A8] uppercase"
             >
               Your Name
             </label>
@@ -128,17 +127,17 @@ export default function ContactMessageBox({
                 setName(e.target.value);
                 if (status !== "idle") setStatus("idle");
               }}
-              placeholder="Alex Mercer"
-              className="mt-1.5 w-full border border-[#C9A66B]/25 bg-[#3B2922]/35 px-3 py-2 font-sans text-xs text-[#F5EFE5] placeholder:text-[#A99A8B]/45 focus:border-[#E8D5B5] focus:outline-none"
+              placeholder="Your name"
+              className="mt-1.5 w-full border border-[#1C2230] bg-[#08090D] px-3 py-2.5 font-sans text-xs text-[#F1F5F9] placeholder:text-[#9299A8]/45 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="contact-email"
-              className="block font-display text-[9px] tracking-[0.24em] text-[#A99A8B] uppercase"
+              className="block font-display text-[9px] tracking-[0.22em] text-[#9299A8] uppercase"
             >
-              Your Email
+              Your Email (Optional)
             </label>
             <input
               id="contact-email"
@@ -149,7 +148,7 @@ export default function ContactMessageBox({
                 if (status !== "idle") setStatus("idle");
               }}
               placeholder="you@domain.com"
-              className="mt-1.5 w-full border border-[#C9A66B]/25 bg-[#3B2922]/35 px-3 py-2 font-sans text-xs text-[#F5EFE5] placeholder:text-[#A99A8B]/45 focus:border-[#E8D5B5] focus:outline-none"
+              className="mt-1.5 w-full border border-[#1C2230] bg-[#08090D] px-3 py-2.5 font-sans text-xs text-[#F1F5F9] placeholder:text-[#9299A8]/45 focus:border-[#2563EB] focus:outline-none"
             />
           </div>
         </div>
@@ -157,7 +156,7 @@ export default function ContactMessageBox({
         <div>
           <label
             htmlFor="contact-message"
-            className="block font-display text-[9px] tracking-[0.24em] text-[#A99A8B] uppercase"
+            className="block font-display text-[9px] tracking-[0.22em] text-[#9299A8] uppercase"
           >
             Message
           </label>
@@ -170,8 +169,8 @@ export default function ContactMessageBox({
               setMessage(e.target.value);
               if (status !== "idle") setStatus("idle");
             }}
-            placeholder="Share a brief note about your project or collaboration..."
-            className="mt-1.5 w-full resize-none border border-[#C9A66B]/25 bg-[#3B2922]/35 px-3 py-2 font-sans text-xs leading-relaxed text-[#F5EFE5] placeholder:text-[#A99A8B]/45 focus:border-[#E8D5B5] focus:outline-none"
+            placeholder="Share details about research, engineering collaboration, or internship opportunities..."
+            className="mt-1.5 w-full resize-none border border-[#1C2230] bg-[#08090D] px-3 py-2.5 font-sans text-xs leading-relaxed text-[#F1F5F9] placeholder:text-[#9299A8]/45 focus:border-[#2563EB] focus:outline-none"
           />
         </div>
 
@@ -182,42 +181,41 @@ export default function ContactMessageBox({
               initial={reducedMotion ? false : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="font-display text-[10px] tracking-[0.16em] text-[#BF6035]"
+              className="font-display text-[10px] tracking-[0.14em] text-[#E11D48]"
             >
-              Please enter a short message before sending.
+              Please enter a message before opening your email client.
             </motion.p>
           )}
-          {status === "sent" && (
+          {status === "opened" && (
             <motion.p
-              key="sent"
+              key="opened"
               initial={reducedMotion ? false : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="font-display text-[10px] tracking-[0.14em] text-[#E8D5B5]"
+              className="font-display text-[10px] tracking-[0.12em] text-[#60A5FA]"
             >
-              Compose window opened for {recipient}. Hit Send in Gmail to deliver.
+              Email draft opened for {recipient}. Review and send directly from your mail client.
             </motion.p>
           )}
         </AnimatePresence>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <MagneticElement disabled={reducedMotion || isTouch} strength={0.2}>
+          <MagneticElement disabled={reducedMotion || isTouch} strength={0.18}>
             <button
               type="submit"
-              data-cursor="SEND"
-              className="inline-flex items-center gap-2 border border-[#C9A66B] bg-[#3B2922]/85 px-5 py-2.5 font-display text-[10px] tracking-[0.22em] text-[#E8D5B5] uppercase transition-colors hover:bg-[#C9A66B] hover:text-[#211713] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D5B5]"
+              className="inline-flex items-center gap-2 border border-[#2563EB] bg-[#2563EB] px-5 py-2.5 font-display text-[10px] tracking-[0.2em] text-[#F1F5F9] uppercase transition-colors hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
             >
               <Send className="h-3 w-3" />
-              Send to Gmail
+              Compose in Gmail
             </button>
           </MagneticElement>
 
           <button
             type="button"
             onClick={handleMailtoFallback}
-            className="font-display text-[10px] tracking-[0.18em] text-[#A99A8B] uppercase underline decoration-[#C9A66B]/40 underline-offset-4 transition-colors hover:text-[#E8D5B5]"
+            className="font-display text-[10px] tracking-[0.16em] text-[#9299A8] uppercase underline decoration-[#2563EB]/50 underline-offset-4 transition-colors hover:text-[#60A5FA]"
           >
-            Open Mail App
+            Open Default Mail App
           </button>
         </div>
       </form>

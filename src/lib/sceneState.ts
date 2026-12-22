@@ -1,12 +1,16 @@
 import type { WorldId } from "@/data/portfolioData";
 
 export type ChapterId =
-  | "prologue"
-  | "architect"
-  | "worlds"
-  | "trajectory"
-  | "recognition"
-  | "dialogue";
+  | "home"
+  | "about"
+  | "projects"
+  | "experience"
+  | "research"
+  | "certifications"
+  | "hackathons"
+  | "achievements"
+  | "leadership"
+  | "contact";
 
 export interface SceneState {
   /** Normalized overall page scroll progress [0..1] */
@@ -19,12 +23,12 @@ export interface SceneState {
   introComplete: boolean;
   /** Active chapter id */
   chapter: ChapterId;
-  /** Continuous act progress inside each section */
-  heroOut: number;       // 0 at top, 1 once scrolled past hero
-  portraitIn: number;    // 0 -> 1 across portrait section
-  worldsIn: number;      // 0 -> 1 across worlds section
-  worldsProgress: number;// 0 -> 1 position inside project worlds
-  contactIn: number;     // 0 -> 1 approaching footer
+  /** Continuous act progress inside key 3D-driven sections */
+  heroOut: number;
+  portraitIn: number;
+  worldsIn: number;
+  worldsProgress: number;
+  contactIn: number;
   /** Active 3D project world sculpture shown in stage */
   activeWorld: WorldId;
   /** Subtle normalized pointer [-1..1] */
@@ -39,7 +43,7 @@ export const sceneState: SceneState = {
   velocity: 0,
   introProgress: 0,
   introComplete: false,
-  chapter: "prologue",
+  chapter: "home",
   heroOut: 0,
   portraitIn: 0,
   worldsIn: 0,
@@ -53,16 +57,20 @@ export const sceneState: SceneState = {
 
 export interface ChapterMeta {
   id: ChapterId;
-  roman: string;
+  index: string;
   label: string;
   href: string;
 }
 
 export const CHAPTERS: ChapterMeta[] = [
-  { id: "prologue", roman: "I", label: "Prologue", href: "#top" },
-  { id: "architect", roman: "II", label: "Architect", href: "#architect" },
-  { id: "worlds", roman: "III", label: "Worlds", href: "#worlds" },
-  { id: "trajectory", roman: "IV", label: "Trajectory", href: "#experience" },
-  { id: "recognition", roman: "V", label: "Honors", href: "#honors" },
-  { id: "dialogue", roman: "VI", label: "Dialogue", href: "#contact" },
+  { id: "home", index: "01", label: "Home", href: "#home" },
+  { id: "about", index: "02", label: "About", href: "#about" },
+  { id: "projects", index: "03", label: "Projects", href: "#projects" },
+  { id: "experience", index: "04", label: "Experience", href: "#experience" },
+  { id: "research", index: "05", label: "Research", href: "#research" },
+  { id: "certifications", index: "06", label: "Credentials", href: "#certifications" },
+  { id: "hackathons", index: "07", label: "Hackathons", href: "#hackathons" },
+  { id: "achievements", index: "08", label: "Recognition", href: "#achievements" },
+  { id: "leadership", index: "09", label: "Leadership", href: "#leadership" },
+  { id: "contact", index: "10", label: "Contact", href: "#contact" },
 ];

@@ -1,16 +1,15 @@
-<<<<<<< HEAD
-# RK PRANAV — Cinematic Luxury Portfolio
+# RK PRANAV — Engineering The Unknown
 
-Next.js (App Router) + TypeScript + Three.js / React Three Fiber + GSAP + Framer Motion + Lenis.
+Personal engineering portfolio built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Three.js / React Three Fiber, GSAP ScrollTrigger, Framer Motion, and Lenis.
 
-## Color Palette
-- Mocha Brown: `#3B2922`
-- Dark Espresso: `#211713`
-- Champagne Gold: `#E8D5B5`
-- Warm Gold: `#C9A66B`
-- Burnt Amber: `#BF6035`
-- Soft Ivory: `#F5EFE5`
-- Warm Grey: `#A99A8B`
+## Visual Design System
+- Obsidian Black: `#08090D`
+- Deep Graphite: `#151923`
+- Crimson Red: `#E11D48`
+- Electric Blue: `#2563EB`
+- Ice Blue: `#60A5FA`
+- Soft White: `#F1F5F9`
+- Muted Grey: `#9299A8`
 
 ## Getting Started
 
@@ -20,6 +19,3 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
-=======
-# portfolio-
->>>>>>> 7b96349a83f6cdaaa25ed61cb8135ad4d9a8b7e5

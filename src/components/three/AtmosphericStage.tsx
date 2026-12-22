@@ -48,19 +48,18 @@ const PARTICLE_VERTEX = /* glsl */ `
 
   void main() {
     vec3 pos = position;
-    pos.y += sin(uTime * 0.28 + aPhase) * 0.22;
-    pos.x += cos(uTime * 0.18 + aPhase * 1.4) * 0.16;
-    pos.z += sin(uTime * 0.22 + aPhase * 0.7) * 0.18;
-    // Gentle parallax drift upward with scroll
-    pos.y += mod(uScroll * 2.6 + aPhase, 8.0) - 4.0;
+    pos.y += sin(uTime * 0.28 + aPhase) * 0.2;
+    pos.x += cos(uTime * 0.18 + aPhase * 1.4) * 0.15;
+    pos.z += sin(uTime * 0.22 + aPhase * 0.7) * 0.16;
+    pos.y += mod(uScroll * 2.4 + aPhase, 8.0) - 4.0;
 
     vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPos;
-    gl_PointSize = aScale * uPixelRatio * (110.0 / max(1.0, -mvPos.z));
+    gl_PointSize = aScale * uPixelRatio * (105.0 / max(1.0, -mvPos.z));
 
-    float twinkle = 0.55 + 0.45 * sin(uTime * 0.9 + aPhase * 4.0);
+    float twinkle = 0.52 + 0.48 * sin(uTime * 0.85 + aPhase * 4.0);
     float depthFade = smoothstep(-14.0, -2.5, mvPos.z) * smoothstep(-0.6, -2.2, mvPos.z);
-    vAlpha = twinkle * depthFade * 0.75;
+    vAlpha = twinkle * depthFade * 0.72;
     vTone = aTone;
   }
 `;
@@ -75,12 +74,12 @@ const PARTICLE_FRAGMENT = /* glsl */ `
     if (dist > 0.5) discard;
 
     float glow = pow(1.0 - dist * 2.0, 2.2);
-    vec3 champagne = vec3(0.91, 0.835, 0.71); // #E8D5B5
-    vec3 amber = vec3(0.75, 0.376, 0.208);    // #BF6035
-    vec3 gold = vec3(0.788, 0.651, 0.42);     // #C9A66B
+    vec3 electric = vec3(0.145, 0.388, 0.922); // #2563EB
+    vec3 ice = vec3(0.376, 0.647, 0.98);       // #60A5FA
+    vec3 crimson = vec3(0.882, 0.114, 0.282);  // #E11D48
 
-    vec3 col = mix(gold, champagne, smoothstep(0.0, 0.65, vTone));
-    col = mix(col, amber, smoothstep(0.72, 1.0, vTone));
+    vec3 col = mix(electric, ice, smoothstep(0.0, 0.72, vTone));
+    col = mix(col, crimson, smoothstep(0.84, 1.0, vTone));
 
     gl_FragColor = vec4(col, glow * vAlpha);
   }
@@ -99,7 +98,7 @@ export default function AtmosphericStage({
   const particlesMat = useRef<THREE.ShaderMaterial>(null);
   const particlesRef = useRef<THREE.Points>(null);
 
-  const count = isMobile ? 160 : 320;
+  const count = isMobile ? 120 : 260;
 
   const { particleGeo, uniforms1, uniforms2, uniforms3, pUniforms } = useMemo(() => {
     const geo = new THREE.BufferGeometry();
@@ -118,7 +117,7 @@ export default function AtmosphericStage({
       positions[i * 3] = (rand() - 0.5) * 15;
       positions[i * 3 + 1] = (rand() - 0.5) * 9;
       positions[i * 3 + 2] = (rand() - 0.5) * 10 - 1.2;
-      scales[i] = 0.24 + rand() * 0.62;
+      scales[i] = 0.22 + rand() * 0.58;
       phases[i] = rand() * Math.PI * 2;
       tones[i] = rand();
     }
@@ -132,22 +131,24 @@ export default function AtmosphericStage({
       particleGeo: geo,
       uniforms1: {
         uTime: { value: 0 },
-        uOpacity: { value: 0.14 },
-        uColor: { value: new THREE.Color("#E8D5B5") },
+        uOpacity: { value: 0.13 },
+        uColor: { value: new THREE.Color("#2563EB") },
       },
       uniforms2: {
         uTime: { value: 0 },
-        uOpacity: { value: 0.1 },
-        uColor: { value: new THREE.Color("#BF6035") },
+        uOpacity: { value: 0.08 },
+        uColor: { value: new THREE.Color("#E11D48") },
       },
       uniforms3: {
         uTime: { value: 0 },
-        uOpacity: { value: 0.085 },
-        uColor: { value: new THREE.Color("#C9A66B") },
+        uOpacity: { value: 0.09 },
+        uColor: { value: new THREE.Color("#60A5FA") },
       },
       pUniforms: {
         uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(typeof window !== "undefined" ? window.devicePixelRatio : 1, 2) },
+        uPixelRatio: {
+          value: Math.min(typeof window !== "undefined" ? window.devicePixelRatio : 1, 2),
+        },
         uScroll: { value: 0 },
       },
     };
@@ -165,32 +166,34 @@ export default function AtmosphericStage({
     const heroOut = sceneState.heroOut;
     const contactIn = sceneState.contactIn;
     const beamBoost = 0.5 + 0.5 * intro;
-    const scrollDim = THREE.MathUtils.lerp(1.0, 0.52, heroOut) + contactIn * 0.35;
+    const scrollDim = THREE.MathUtils.lerp(1.0, 0.48, heroOut) + contactIn * 0.35;
 
     if (beam1Mat.current) {
       beam1Mat.current.uniforms.uTime.value = t;
-      beam1Mat.current.uniforms.uOpacity.value = 0.14 * beamBoost * scrollDim;
+      beam1Mat.current.uniforms.uOpacity.value = 0.13 * beamBoost * scrollDim;
     }
     if (beam2Mat.current) {
       beam2Mat.current.uniforms.uTime.value = t + 2.4;
-      beam2Mat.current.uniforms.uOpacity.value = 0.1 * beamBoost * (0.7 + sceneState.worldsIn * 0.45);
+      beam2Mat.current.uniforms.uOpacity.value =
+        0.075 * beamBoost * (0.7 + sceneState.worldsIn * 0.4);
     }
     if (beam3Mat.current) {
       beam3Mat.current.uniforms.uTime.value = t + 5.1;
-      beam3Mat.current.uniforms.uOpacity.value = 0.085 * beamBoost * scrollDim;
+      beam3Mat.current.uniforms.uOpacity.value = 0.09 * beamBoost * scrollDim;
     }
     if (particlesMat.current) {
       particlesMat.current.uniforms.uTime.value = t;
       particlesMat.current.uniforms.uScroll.value = reducedMotion ? 0 : sceneState.scrollProgress;
     }
     if (particlesRef.current && !reducedMotion) {
-      particlesRef.current.rotation.y = sceneState.pointerX * 0.04 + sceneState.scrollProgress * 0.35;
+      particlesRef.current.rotation.y =
+        sceneState.pointerX * 0.04 + sceneState.scrollProgress * 0.32;
     }
   });
 
   return (
     <group>
-      {/* Volumetric Champagne Gold Key Beam */}
+      {/* Volumetric Electric Blue Key Shaft */}
       <mesh position={[2.2, 2.6, -2.8]} rotation={[0.12, 0, 0.42]}>
         <coneGeometry args={[2.8, 12.5, 42, 1, true]} />
         <shaderMaterial
@@ -205,9 +208,9 @@ export default function AtmosphericStage({
         />
       </mesh>
 
-      {/* Volumetric Burnt Amber Accent Beam */}
+      {/* Selective Crimson Contrast Rim Shaft */}
       <mesh position={[-3.1, 1.4, -3.5]} rotation={[-0.1, 0, -0.48]}>
-        <coneGeometry args={[2.5, 11, 36, 1, true]} />
+        <coneGeometry args={[2.4, 11, 36, 1, true]} />
         <shaderMaterial
           ref={beam2Mat}
           vertexShader={VOLUMETRIC_VERTEX}
@@ -220,7 +223,7 @@ export default function AtmosphericStage({
         />
       </mesh>
 
-      {/* Subtle Overhead Cathedral Rim Shaft */}
+      {/* Overhead Ice Blue Studio Shaft */}
       <mesh position={[0, 4.2, -4.4]} rotation={[0.25, 0, 0]}>
         <coneGeometry args={[3.4, 10, 32, 1, true]} />
         <shaderMaterial
@@ -235,7 +238,7 @@ export default function AtmosphericStage({
         />
       </mesh>
 
-      {/* Custom GLSL Golden Dust & Amber Ember Particles */}
+      {/* Ambient Blue/Ice/Crimson Data Particles */}
       <points ref={particlesRef} geometry={particleGeo}>
         <shaderMaterial
           ref={particlesMat}

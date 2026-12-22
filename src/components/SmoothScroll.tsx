@@ -60,7 +60,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       const dest = document.querySelector(hash);
       if (dest) {
         e.preventDefault();
-        lenis.scrollTo(dest as HTMLElement, { offset: -24, duration: 1.35 });
+        lenis.scrollTo(dest as HTMLElement, { offset: -76, duration: 1.15 });
       }
     };
     document.addEventListener("click", handleAnchorClick);

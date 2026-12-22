@@ -11,9 +11,9 @@ import {
   X,
 } from "lucide-react";
 import {
+  ACHIEVEMENTS,
   EDUCATION,
   EXPERIENCE,
-  HONORS,
   PORTFOLIO_LINKS,
   PORTRAIT_CONFIG,
   PROJECTS,
@@ -26,11 +26,11 @@ interface ResumeModalProps {
   reducedMotion: boolean;
 }
 
-type ResumeTheme = "ivory" | "espresso";
+type ResumeTheme = "paper" | "obsidian";
 
-const DEFAULT_HEADLINE = `${PORTRAIT_CONFIG.designation} · ${PORTRAIT_CONFIG.specialization}`;
+const DEFAULT_HEADLINE = `${PORTRAIT_CONFIG.designation}`;
 const DEFAULT_SUMMARY =
-  "AI & ML Researcher and Systems Architect engineering local-first voice assistants, multi-agent neural orchestration frameworks, cyber intelligence pipelines, and space-technology visualization systems.";
+  "Second-year B.E. Computer Science and Engineering student building local-first AI assistants, experimental PyTorch transformer pipelines, multi-agent systems, and scientific FITS image analysis tools.";
 
 export default function ResumeModal({
   open,
@@ -39,16 +39,16 @@ export default function ResumeModal({
 }: ResumeModalProps) {
   const [headline, setHeadline] = useState(DEFAULT_HEADLINE);
   const [summary, setSummary] = useState(DEFAULT_SUMMARY);
-  const [theme, setTheme] = useState<ResumeTheme>("ivory");
+  const [theme, setTheme] = useState<ResumeTheme>("paper");
   const [includePhoto, setIncludePhoto] = useState(true);
   const [selectedProjects, setSelectedProjects] = useState<string[]>(() =>
     PROJECTS.map((p) => p.id)
   );
   const [selectedExperience, setSelectedExperience] = useState<string[]>(() =>
-    EXPERIENCE.map((e) => e.org)
+    EXPERIENCE.map((e) => e.id)
   );
-  const [selectedHonors, setSelectedHonors] = useState<string[]>(() =>
-    HONORS.map((h) => h.title)
+  const [selectedAchievements, setSelectedAchievements] = useState<string[]>(() =>
+    ACHIEVEMENTS.map((a) => a.id)
   );
   const [selectedSkillGroups, setSelectedSkillGroups] = useState<
     (keyof typeof SKILLS)[]
@@ -78,12 +78,12 @@ export default function ResumeModal({
     [selectedProjects]
   );
   const activeExperience = useMemo(
-    () => EXPERIENCE.filter((e) => selectedExperience.includes(e.org)),
+    () => EXPERIENCE.filter((e) => selectedExperience.includes(e.id)),
     [selectedExperience]
   );
-  const activeHonors = useMemo(
-    () => HONORS.filter((h) => selectedHonors.includes(h.title)),
-    [selectedHonors]
+  const activeAchievements = useMemo(
+    () => ACHIEVEMENTS.filter((a) => selectedAchievements.includes(a.id)),
+    [selectedAchievements]
   );
 
   const toggleItem = <T extends string>(
@@ -101,11 +101,11 @@ export default function ResumeModal({
   const handleReset = () => {
     setHeadline(DEFAULT_HEADLINE);
     setSummary(DEFAULT_SUMMARY);
-    setTheme("ivory");
+    setTheme("paper");
     setIncludePhoto(true);
     setSelectedProjects(PROJECTS.map((p) => p.id));
-    setSelectedExperience(EXPERIENCE.map((e) => e.org));
-    setSelectedHonors(HONORS.map((h) => h.title));
+    setSelectedExperience(EXPERIENCE.map((e) => e.id));
+    setSelectedAchievements(ACHIEVEMENTS.map((a) => a.id));
     setSelectedSkillGroups(["languages", "aiMl", "backend", "tools"]);
   };
 
@@ -133,25 +133,24 @@ export default function ResumeModal({
       `## Education`,
       `**${EDUCATION.degree} — ${EDUCATION.specialization}**`,
       `${EDUCATION.institution}, ${EDUCATION.location} (${EDUCATION.year} · ${EDUCATION.status})`,
-      `Focus: ${EDUCATION.focus.join(", ")}`,
       ``,
     ];
 
     if (activeExperience.length > 0) {
       lines.push(`## Experience`);
       activeExperience.forEach((exp) => {
-        lines.push(`### ${exp.role} — ${exp.org} (${exp.period})`);
-        lines.push(exp.detail);
-        exp.highlights?.forEach((h) => lines.push(`- ${h}`));
+        lines.push(`### ${exp.role} — ${exp.org} (${exp.period}) [${exp.status}]`);
+        lines.push(exp.summary);
+        exp.responsibilities.forEach((h) => lines.push(`- ${h}`));
         lines.push(``);
       });
     }
 
     if (activeProjects.length > 0) {
-      lines.push(`## Selected Projects`);
+      lines.push(`## Flagship Projects`);
       activeProjects.forEach((proj) => {
-        lines.push(`### ${proj.name} — ${proj.subtitle} (${proj.year})`);
-        lines.push(proj.description);
+        lines.push(`### ${proj.name} — ${proj.subtitle} (${proj.status})`);
+        lines.push(proj.shortIntro);
         lines.push(`Tech: ${proj.tech.join(", ")}`);
         lines.push(``);
       });
@@ -165,10 +164,10 @@ export default function ResumeModal({
       lines.push(``);
     }
 
-    if (activeHonors.length > 0) {
-      lines.push(`## Honors & Certifications`);
-      activeHonors.forEach((h) => {
-        lines.push(`- **${h.title}** (${h.year}): ${h.detail}`);
+    if (activeAchievements.length > 0) {
+      lines.push(`## Recognition & Achievements`);
+      activeAchievements.forEach((a) => {
+        lines.push(`- **${a.title} (${a.recognitionType}, ${a.year}):** ${a.summary}`);
       });
     }
 
@@ -183,20 +182,19 @@ export default function ResumeModal({
     URL.revokeObjectURL(url);
   };
 
-  const isIvory = theme === "ivory";
+  const isPaper = theme === "paper";
 
   const resumeDocument = (
     <article
       className={`mx-auto w-full max-w-[800px] border p-7 sm:p-10 ${
-        isIvory
-          ? "border-[#C9A66B]/45 bg-[#FAF7F2] text-[#211713]"
-          : "border-[#C9A66B]/40 bg-[#211713] text-[#F5EFE5]"
+        isPaper
+          ? "border-[#CBD5E1] bg-[#FFFFFF] text-[#08090D]"
+          : "border-[#2563EB]/45 bg-[#08090D] text-[#F1F5F9]"
       }`}
     >
-      {/* Resume Header */}
       <header
         className={`flex flex-col justify-between gap-6 border-b pb-6 sm:flex-row sm:items-center ${
-          isIvory ? "border-[#3B2922]/20" : "border-[#C9A66B]/30"
+          isPaper ? "border-[#CBD5E1]" : "border-[#1C2230]"
         }`}
       >
         <div className="flex items-center gap-5">
@@ -205,28 +203,28 @@ export default function ResumeModal({
               src={PORTRAIT_CONFIG.src}
               alt={PORTRAIT_CONFIG.alt}
               className={`h-20 w-20 shrink-0 rounded-sm border object-cover object-top ${
-                isIvory ? "border-[#C9A66B]" : "border-[#E8D5B5]/60"
+                isPaper ? "border-[#2563EB]" : "border-[#60A5FA]/60"
               }`}
             />
           )}
           <div>
             <h1
               className={`font-serif text-3xl font-semibold tracking-[0.04em] sm:text-4xl ${
-                isIvory ? "text-[#211713]" : "text-[#E8D5B5]"
+                isPaper ? "text-[#08090D]" : "text-[#F1F5F9]"
               }`}
             >
               RK PRANAV
             </h1>
             <p
-              className={`mt-1 font-display text-[11px] tracking-[0.16em] uppercase ${
-                isIvory ? "text-[#BF6035]" : "text-[#C9A66B]"
+              className={`mt-1 font-display text-[11px] tracking-[0.14em] uppercase ${
+                isPaper ? "text-[#2563EB]" : "text-[#60A5FA]"
               }`}
             >
               {headline}
             </p>
             <p
               className={`mt-1.5 text-xs ${
-                isIvory ? "text-[#5C4940]" : "text-[#A99A8B]"
+                isPaper ? "text-[#475569]" : "text-[#9299A8]"
               }`}
             >
               {PORTRAIT_CONFIG.location}
@@ -236,7 +234,7 @@ export default function ResumeModal({
 
         <div
           className={`space-y-1 text-left text-[11px] sm:text-right ${
-            isIvory ? "text-[#3B2922]" : "text-[#E8D5B5]/90"
+            isPaper ? "text-[#334155]" : "text-[#F1F5F9]/90"
           }`}
         >
           <p>{PORTFOLIO_LINKS.email}</p>
@@ -245,31 +243,29 @@ export default function ResumeModal({
         </div>
       </header>
 
-      {/* Summary */}
       <section className="mt-5">
         <h2
-          className={`font-display text-[10px] font-semibold tracking-[0.26em] uppercase ${
-            isIvory ? "text-[#BF6035]" : "text-[#C9A66B]"
+          className={`font-display text-[10px] font-semibold tracking-[0.24em] uppercase ${
+            isPaper ? "text-[#E11D48]" : "text-[#60A5FA]"
           }`}
         >
           Profile
         </h2>
         <p
           className={`mt-2 text-xs leading-relaxed sm:text-[13px] ${
-            isIvory ? "text-[#2C201B]" : "text-[#F5EFE5]/88"
+            isPaper ? "text-[#1E293B]" : "text-[#F1F5F9]/88"
           }`}
         >
           {summary}
         </p>
       </section>
 
-      {/* Education */}
       <section className="mt-5">
         <h2
-          className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.26em] uppercase ${
-            isIvory
-              ? "border-[#3B2922]/15 text-[#BF6035]"
-              : "border-[#C9A66B]/20 text-[#C9A66B]"
+          className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.24em] uppercase ${
+            isPaper
+              ? "border-[#CBD5E1] text-[#2563EB]"
+              : "border-[#1C2230] text-[#60A5FA]"
           }`}
         >
           Education
@@ -279,17 +275,13 @@ export default function ResumeModal({
             <p className="text-sm font-semibold">
               {EDUCATION.degree} in {EDUCATION.specialization}
             </p>
-            <p
-              className={`text-xs ${
-                isIvory ? "text-[#5C4940]" : "text-[#A99A8B]"
-              }`}
-            >
+            <p className={`text-xs ${isPaper ? "text-[#475569]" : "text-[#9299A8]"}`}>
               {EDUCATION.institution} · {EDUCATION.location}
             </p>
           </div>
           <span
             className={`font-display text-[10px] tracking-[0.14em] uppercase ${
-              isIvory ? "text-[#3B2922]" : "text-[#E8D5B5]"
+              isPaper ? "text-[#08090D]" : "text-[#60A5FA]"
             }`}
           >
             {EDUCATION.year} · {EDUCATION.status}
@@ -297,35 +289,34 @@ export default function ResumeModal({
         </div>
       </section>
 
-      {/* Experience */}
       {activeExperience.length > 0 && (
         <section className="mt-5">
           <h2
-            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.26em] uppercase ${
-              isIvory
-                ? "border-[#3B2922]/15 text-[#BF6035]"
-                : "border-[#C9A66B]/20 text-[#C9A66B]"
+            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.24em] uppercase ${
+              isPaper
+                ? "border-[#CBD5E1] text-[#2563EB]"
+                : "border-[#1C2230] text-[#60A5FA]"
             }`}
           >
-            Experience
+            Experience &amp; Selections
           </h2>
           <div className="mt-3 space-y-3.5">
             {activeExperience.map((exp) => (
-              <div key={exp.org}>
+              <div key={exp.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-sm font-semibold">
                     {exp.role}{" "}
                     <span
                       className={`font-normal ${
-                        isIvory ? "text-[#5C4940]" : "text-[#C9A66B]"
+                        isPaper ? "text-[#475569]" : "text-[#60A5FA]"
                       }`}
                     >
-                      — {exp.org}
+                      — {exp.org} ({exp.status})
                     </span>
                   </p>
                   <span
                     className={`font-display text-[10px] tracking-[0.12em] uppercase ${
-                      isIvory ? "text-[#5C4940]" : "text-[#A99A8B]"
+                      isPaper ? "text-[#475569]" : "text-[#9299A8]"
                     }`}
                   >
                     {exp.period}
@@ -333,39 +324,27 @@ export default function ResumeModal({
                 </div>
                 <p
                   className={`mt-1 text-xs leading-relaxed ${
-                    isIvory ? "text-[#2C201B]" : "text-[#F5EFE5]/85"
+                    isPaper ? "text-[#1E293B]" : "text-[#F1F5F9]/85"
                   }`}
                 >
-                  {exp.detail}
+                  {exp.summary}
                 </p>
-                {exp.highlights && exp.highlights.length > 0 && (
-                  <ul
-                    className={`mt-1 list-disc space-y-0.5 pl-4 text-[11px] ${
-                      isIvory ? "text-[#4A3931]" : "text-[#A99A8B]"
-                    }`}
-                  >
-                    {exp.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* Selected Projects */}
       {activeProjects.length > 0 && (
         <section className="mt-5">
           <h2
-            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.26em] uppercase ${
-              isIvory
-                ? "border-[#3B2922]/15 text-[#BF6035]"
-                : "border-[#C9A66B]/20 text-[#C9A66B]"
+            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.24em] uppercase ${
+              isPaper
+                ? "border-[#CBD5E1] text-[#2563EB]"
+                : "border-[#1C2230] text-[#60A5FA]"
             }`}
           >
-            Selected Systems &amp; Research
+            Flagship Engineering Systems
           </h2>
           <div className="mt-3 space-y-3">
             {activeProjects.map((proj) => (
@@ -375,30 +354,30 @@ export default function ResumeModal({
                     {proj.name}{" "}
                     <span
                       className={`text-xs font-normal ${
-                        isIvory ? "text-[#5C4940]" : "text-[#E8D5B5]/80"
+                        isPaper ? "text-[#475569]" : "text-[#9299A8]"
                       }`}
                     >
-                      · {proj.subtitle}
+                      · {proj.category}
                     </span>
                   </p>
                   <span
                     className={`font-display text-[10px] tracking-[0.12em] uppercase ${
-                      isIvory ? "text-[#5C4940]" : "text-[#A99A8B]"
+                      isPaper ? "text-[#E11D48]" : "text-[#60A5FA]"
                     }`}
                   >
-                    {proj.category} · {proj.year}
+                    {proj.status}
                   </span>
                 </div>
                 <p
                   className={`mt-1 text-xs leading-relaxed ${
-                    isIvory ? "text-[#2C201B]" : "text-[#F5EFE5]/85"
+                    isPaper ? "text-[#1E293B]" : "text-[#F1F5F9]/85"
                   }`}
                 >
-                  {proj.description}
+                  {proj.shortIntro}
                 </p>
                 <p
                   className={`mt-1 text-[11px] ${
-                    isIvory ? "text-[#5C4940]" : "text-[#C9A66B]"
+                    isPaper ? "text-[#475569]" : "text-[#60A5FA]"
                   }`}
                 >
                   Stack: {proj.tech.join(" · ")}
@@ -409,14 +388,13 @@ export default function ResumeModal({
         </section>
       )}
 
-      {/* Skills */}
       {selectedSkillGroups.length > 0 && (
         <section className="mt-5">
           <h2
-            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.26em] uppercase ${
-              isIvory
-                ? "border-[#3B2922]/15 text-[#BF6035]"
-                : "border-[#C9A66B]/20 text-[#C9A66B]"
+            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.24em] uppercase ${
+              isPaper
+                ? "border-[#CBD5E1] text-[#2563EB]"
+                : "border-[#1C2230] text-[#60A5FA]"
             }`}
           >
             Technical Capabilities
@@ -433,7 +411,7 @@ export default function ResumeModal({
               return (
                 <p key={key} className="text-xs leading-relaxed">
                   <span className="font-semibold">{titles[key]}: </span>
-                  <span className={isIvory ? "text-[#3B2922]" : "text-[#F5EFE5]/85"}>
+                  <span className={isPaper ? "text-[#334155]" : "text-[#F1F5F9]/85"}>
                     {SKILLS[key].join(", ")}
                   </span>
                 </p>
@@ -443,28 +421,27 @@ export default function ResumeModal({
         </section>
       )}
 
-      {/* Honors & Certifications */}
-      {activeHonors.length > 0 && (
+      {activeAchievements.length > 0 && (
         <section className="mt-5">
           <h2
-            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.26em] uppercase ${
-              isIvory
-                ? "border-[#3B2922]/15 text-[#BF6035]"
-                : "border-[#C9A66B]/20 text-[#C9A66B]"
+            className={`border-b pb-1 font-display text-[10px] font-semibold tracking-[0.24em] uppercase ${
+              isPaper
+                ? "border-[#CBD5E1] text-[#2563EB]"
+                : "border-[#1C2230] text-[#60A5FA]"
             }`}
           >
-            Honors &amp; Certifications
+            Achievements &amp; Recognition
           </h2>
           <ul className="mt-2.5 space-y-1.5 text-xs">
-            {activeHonors.map((h) => (
-              <li key={h.title} className="leading-relaxed">
-                <span className="font-semibold">{h.title}</span>{" "}
-                <span className={isIvory ? "text-[#5C4940]" : "text-[#C9A66B]"}>
-                  ({h.year})
+            {activeAchievements.map((a) => (
+              <li key={a.id} className="leading-relaxed">
+                <span className="font-semibold">{a.title}</span>{" "}
+                <span className={isPaper ? "text-[#2563EB]" : "text-[#60A5FA]"}>
+                  ({a.recognitionType}, {a.year})
                 </span>{" "}
                 —{" "}
-                <span className={isIvory ? "text-[#2C201B]" : "text-[#F5EFE5]/85"}>
-                  {h.detail}
+                <span className={isPaper ? "text-[#1E293B]" : "text-[#F1F5F9]/85"}>
+                  {a.summary}
                 </span>
               </li>
             ))}
@@ -476,7 +453,6 @@ export default function ResumeModal({
 
   return (
     <>
-      {/* Isolated Print-Only Root so Save-as-PDF renders ONLY the Resume */}
       {mounted &&
         open &&
         createPortal(
@@ -495,14 +471,14 @@ export default function ResumeModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.25 }}
+            transition={{ duration: reducedMotion ? 0 : 0.24 }}
             className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 print:hidden"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close resume builder"
-              className="absolute inset-0 bg-[#140E0B]/85 backdrop-blur-md"
+              className="absolute inset-0 bg-[#040508]/86 backdrop-blur-md"
             />
 
             <motion.div
@@ -518,24 +494,23 @@ export default function ResumeModal({
                   : { opacity: 0, y: 16, scale: 0.98 }
               }
               transition={{
-                duration: reducedMotion ? 0 : 0.36,
+                duration: reducedMotion ? 0 : 0.34,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-[#C9A66B]/45 bg-[#211713] shadow-[0_40px_120px_rgba(0,0,0,0.9)]"
+              className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-[#2563EB]/45 bg-[#08090D] shadow-[0_40px_120px_rgba(0,0,0,0.9)]"
             >
-              {/* Modal Top Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9A66B]/22 px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1C2230] px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <FileText className="h-4 w-4 text-[#BF6035]" />
+                  <FileText className="h-4 w-4 text-[#60A5FA]" />
                   <div>
                     <h2
                       id="resume-studio-title"
-                      className="font-serif text-2xl font-light text-[#E8D5B5]"
+                      className="font-serif text-2xl font-light text-[#F1F5F9]"
                     >
                       Resume Studio
                     </h2>
-                    <p className="font-display text-[9px] tracking-[0.24em] text-[#A99A8B] uppercase">
-                      Generated live from portfolio details
+                    <p className="font-display text-[9px] tracking-[0.22em] text-[#9299A8] uppercase">
+                      Generated live from verified portfolio data
                     </p>
                   </div>
                 </div>
@@ -544,7 +519,7 @@ export default function ResumeModal({
                   <button
                     type="button"
                     onClick={handleDownloadMarkdown}
-                    className="inline-flex items-center gap-1.5 border border-[#C9A66B]/40 bg-[#3B2922]/55 px-3.5 py-2 font-display text-[10px] tracking-[0.18em] text-[#E8D5B5] uppercase transition-colors hover:border-[#E8D5B5] hover:bg-[#3B2922]"
+                    className="inline-flex items-center gap-1.5 border border-[#1C2230] bg-[#151923] px-3.5 py-2 font-display text-[10px] tracking-[0.18em] text-[#F1F5F9] uppercase transition-colors hover:border-[#60A5FA]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Export .MD
@@ -553,8 +528,7 @@ export default function ResumeModal({
                   <button
                     type="button"
                     onClick={handlePrintPdf}
-                    data-cursor="PDF"
-                    className="inline-flex items-center gap-1.5 border border-[#C9A66B] bg-[#C9A66B] px-4 py-2 font-display text-[10px] tracking-[0.2em] text-[#211713] uppercase transition-colors hover:bg-[#E8D5B5]"
+                    className="inline-flex items-center gap-1.5 border border-[#2563EB] bg-[#2563EB] px-4 py-2 font-display text-[10px] tracking-[0.18em] text-[#F1F5F9] uppercase transition-colors hover:bg-[#1D4ED8]"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     Print / Save PDF
@@ -564,51 +538,48 @@ export default function ResumeModal({
                     type="button"
                     onClick={onClose}
                     aria-label="Close resume studio"
-                    className="flex h-9 w-9 items-center justify-center border border-[#C9A66B]/35 text-[#E8D5B5] transition-colors hover:border-[#E8D5B5] hover:bg-[#3B2922]"
+                    className="flex h-9 w-9 items-center justify-center border border-[#1C2230] bg-[#151923] text-[#F1F5F9] transition-colors hover:border-[#E11D48]"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Split Workspace: Controls + Live Resume Preview */}
               <div className="grid flex-1 overflow-hidden lg:grid-cols-12">
-                {/* Left: Customization Controls */}
-                <aside className="space-y-5 overflow-y-auto border-b border-[#C9A66B]/20 bg-[#1B130F] p-5 lg:col-span-4 lg:border-b-0 lg:border-r">
+                <aside className="space-y-5 overflow-y-auto border-b border-[#1C2230] bg-[#151923]/65 p-5 lg:col-span-4 lg:border-b-0 lg:border-r">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-[10px] tracking-[0.24em] text-[#C9A66B] uppercase">
+                    <span className="font-display text-[10px] tracking-[0.22em] text-[#60A5FA] uppercase">
                       Configure Dossier
                     </span>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-1 font-display text-[9px] tracking-[0.18em] text-[#A99A8B] uppercase hover:text-[#E8D5B5]"
+                      className="inline-flex items-center gap-1 font-display text-[9px] tracking-[0.18em] text-[#9299A8] uppercase hover:text-[#F1F5F9]"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
                     </button>
                   </div>
 
-                  {/* Style & Photo */}
                   <div className="space-y-2.5">
-                    <span className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase">
+                    <span className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase">
                       Paper Style
                     </span>
                     <div className="grid grid-cols-2 gap-2">
                       {(
                         [
-                          { id: "ivory", label: "Editorial Ivory (ATS)" },
-                          { id: "espresso", label: "Obsidian Espresso" },
+                          { id: "paper", label: "Clean White (ATS)" },
+                          { id: "obsidian", label: "Obsidian Dark" },
                         ] as const
                       ).map((opt) => (
                         <button
                           key={opt.id}
                           type="button"
                           onClick={() => setTheme(opt.id)}
-                          className={`border px-2.5 py-2 font-display text-[9px] tracking-[0.14em] uppercase transition-colors ${
+                          className={`border px-2.5 py-2 font-display text-[9px] tracking-[0.12em] uppercase transition-colors ${
                             theme === opt.id
-                              ? "border-[#E8D5B5] bg-[#C9A66B] text-[#211713]"
-                              : "border-[#C9A66B]/25 bg-[#211713] text-[#A99A8B] hover:text-[#E8D5B5]"
+                              ? "border-[#2563EB] bg-[#2563EB] text-[#F1F5F9]"
+                              : "border-[#1C2230] bg-[#08090D] text-[#9299A8] hover:text-[#F1F5F9]"
                           }`}
                         >
                           {opt.label}
@@ -616,25 +587,24 @@ export default function ResumeModal({
                       ))}
                     </div>
 
-                    <label className="flex cursor-pointer items-center justify-between border border-[#C9A66B]/20 bg-[#211713]/70 px-3 py-2">
-                      <span className="font-display text-[10px] tracking-[0.16em] text-[#E8D5B5] uppercase">
+                    <label className="flex cursor-pointer items-center justify-between border border-[#1C2230] bg-[#08090D] px-3 py-2">
+                      <span className="font-display text-[10px] tracking-[0.16em] text-[#F1F5F9] uppercase">
                         Include Portrait Photo
                       </span>
                       <input
                         type="checkbox"
                         checked={includePhoto}
                         onChange={(e) => setIncludePhoto(e.target.checked)}
-                        className="accent-[#C9A66B]"
+                        className="accent-[#2563EB]"
                       />
                     </label>
                   </div>
 
-                  {/* Editable Headline & Summary */}
                   <div className="space-y-3">
                     <div>
                       <label
                         htmlFor="resume-headline"
-                        className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase"
+                        className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase"
                       >
                         Target Headline
                       </label>
@@ -643,14 +613,14 @@ export default function ResumeModal({
                         type="text"
                         value={headline}
                         onChange={(e) => setHeadline(e.target.value)}
-                        className="mt-1.5 w-full border border-[#C9A66B]/25 bg-[#211713] px-3 py-2 text-xs text-[#F5EFE5] focus:border-[#E8D5B5] focus:outline-none"
+                        className="mt-1.5 w-full border border-[#1C2230] bg-[#08090D] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#2563EB] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="resume-summary"
-                        className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase"
+                        className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase"
                       >
                         Profile Summary
                       </label>
@@ -659,15 +629,14 @@ export default function ResumeModal({
                         rows={3}
                         value={summary}
                         onChange={(e) => setSummary(e.target.value)}
-                        className="mt-1.5 w-full resize-none border border-[#C9A66B]/25 bg-[#211713] px-3 py-2 text-xs leading-relaxed text-[#F5EFE5] focus:border-[#E8D5B5] focus:outline-none"
+                        className="mt-1.5 w-full resize-none border border-[#1C2230] bg-[#08090D] px-3 py-2 text-xs leading-relaxed text-[#F1F5F9] focus:border-[#2563EB] focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  {/* Include Projects */}
                   <div>
-                    <span className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase">
-                      Projects Included ({activeProjects.length}/{PROJECTS.length})
+                    <span className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase">
+                      Projects ({activeProjects.length}/{PROJECTS.length})
                     </span>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {PROJECTS.map((proj) => {
@@ -679,10 +648,10 @@ export default function ResumeModal({
                             onClick={() =>
                               toggleItem(selectedProjects, setSelectedProjects, proj.id)
                             }
-                            className={`border px-2.5 py-1 font-display text-[9px] tracking-[0.16em] uppercase transition-colors ${
+                            className={`border px-2.5 py-1 font-display text-[9px] tracking-[0.14em] uppercase transition-colors ${
                               checked
-                                ? "border-[#E8D5B5]/70 bg-[#3B2922] text-[#E8D5B5]"
-                                : "border-[#C9A66B]/20 bg-[#211713] text-[#A99A8B]/60"
+                                ? "border-[#2563EB] bg-[#2563EB]/20 text-[#60A5FA]"
+                                : "border-[#1C2230] bg-[#08090D] text-[#9299A8]"
                             }`}
                           >
                             {proj.name}
@@ -692,20 +661,19 @@ export default function ResumeModal({
                     </div>
                   </div>
 
-                  {/* Include Experience */}
                   <div>
-                    <span className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase">
+                    <span className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase">
                       Experience Included
                     </span>
                     <div className="mt-2 space-y-1.5">
                       {EXPERIENCE.map((exp) => {
-                        const checked = selectedExperience.includes(exp.org);
+                        const checked = selectedExperience.includes(exp.id);
                         return (
                           <label
-                            key={exp.org}
-                            className="flex cursor-pointer items-center justify-between border border-[#C9A66B]/20 bg-[#211713]/70 px-3 py-1.5 text-xs text-[#E8D5B5]"
+                            key={exp.id}
+                            className="flex cursor-pointer items-center justify-between border border-[#1C2230] bg-[#08090D] px-3 py-1.5 text-xs text-[#F1F5F9]"
                           >
-                            <span>{exp.org}</span>
+                            <span className="truncate">{exp.org}</span>
                             <input
                               type="checkbox"
                               checked={checked}
@@ -713,10 +681,10 @@ export default function ResumeModal({
                                 toggleItem(
                                   selectedExperience,
                                   setSelectedExperience,
-                                  exp.org
+                                  exp.id
                                 )
                               }
-                              className="accent-[#C9A66B]"
+                              className="accent-[#2563EB]"
                             />
                           </label>
                         );
@@ -724,9 +692,8 @@ export default function ResumeModal({
                     </div>
                   </div>
 
-                  {/* Include Skill Groups */}
                   <div>
-                    <span className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase">
+                    <span className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase">
                       Skill Groups
                     </span>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -743,10 +710,10 @@ export default function ResumeModal({
                                 key
                               )
                             }
-                            className={`border px-2.5 py-1 font-display text-[9px] tracking-[0.16em] uppercase transition-colors ${
+                            className={`border px-2.5 py-1 font-display text-[9px] tracking-[0.14em] uppercase transition-colors ${
                               checked
-                                ? "border-[#E8D5B5]/70 bg-[#3B2922] text-[#E8D5B5]"
-                                : "border-[#C9A66B]/20 bg-[#211713] text-[#A99A8B]/60"
+                                ? "border-[#2563EB] bg-[#2563EB]/20 text-[#60A5FA]"
+                                : "border-[#1C2230] bg-[#08090D] text-[#9299A8]"
                             }`}
                           >
                             {key}
@@ -756,27 +723,30 @@ export default function ResumeModal({
                     </div>
                   </div>
 
-                  {/* Include Honors */}
                   <div>
-                    <span className="block font-display text-[9px] tracking-[0.22em] text-[#A99A8B] uppercase">
-                      Honors Included
+                    <span className="block font-display text-[9px] tracking-[0.2em] text-[#9299A8] uppercase">
+                      Recognition Included
                     </span>
                     <div className="mt-2 space-y-1.5">
-                      {HONORS.map((h) => {
-                        const checked = selectedHonors.includes(h.title);
+                      {ACHIEVEMENTS.map((a) => {
+                        const checked = selectedAchievements.includes(a.id);
                         return (
                           <label
-                            key={h.title}
-                            className="flex cursor-pointer items-center justify-between gap-2 border border-[#C9A66B]/20 bg-[#211713]/70 px-3 py-1.5 text-xs text-[#E8D5B5]"
+                            key={a.id}
+                            className="flex cursor-pointer items-center justify-between gap-2 border border-[#1C2230] bg-[#08090D] px-3 py-1.5 text-xs text-[#F1F5F9]"
                           >
-                            <span className="truncate">{h.title}</span>
+                            <span className="truncate">{a.title}</span>
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() =>
-                                toggleItem(selectedHonors, setSelectedHonors, h.title)
+                                toggleItem(
+                                  selectedAchievements,
+                                  setSelectedAchievements,
+                                  a.id
+                                )
                               }
-                              className="accent-[#C9A66B]"
+                              className="accent-[#2563EB]"
                             />
                           </label>
                         );
@@ -785,8 +755,7 @@ export default function ResumeModal({
                   </div>
                 </aside>
 
-                {/* Right: Live Formatted Resume Preview */}
-                <div className="overflow-y-auto bg-[#140E0B] p-4 sm:p-8 lg:col-span-8">
+                <div className="overflow-y-auto bg-[#040508] p-4 sm:p-8 lg:col-span-8">
                   {resumeDocument}
                 </div>
               </div>
